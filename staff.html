@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://codingisasport.github.io/california-state-roleplay-handbook/staff.html by HTTrack Website Copier/3.x [XR&CO], Fri, 25 Dec 2026 23:57:55 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff — California State Roleplay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="rules.html">Rules</a>
+    <a class="active" href="staff.html">Staff</a>
+    <a href="chain-of-command.html">Chain of Command</a>
+    <a href="moderation.html">Moderation</a>
+    <a href="punishments.html">Punishments</a>
+    <a href="comms-code.html">Comms Code</a>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</nav>
+
+<!-- HEADER -->
+<header class="page-header">
+    <h1>Staff Handbook</h1>
+    <p>Official staff policies, expectations, and training structure for California State Roleplay.</p>
+</header>
+
+<!-- MAIN LAYOUT -->
+<main class="staff-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="staff-sidebar">
+        <h3>Training Resources</h3>
+
+        <!-- LOW RANK (VISIBLE TO ALL) -->
+        <details class="dropdown">
+            <summary>Low Rank Training</summary>
+            <ul>
+                <li><a href="training/mod-training.html">Moderator Training Guide</a></li>
+                <li><a href="#">Administrator Training Guide</a></li>
+            </ul>
+        </details>
+
+        <!-- HIGH RANK -->
+        <details class="dropdown" id="high-training">
+            <summary>High Rank Training</summary>
+            <ul>
+                <li><a href="#">Senior Administrator Guide</a></li>
+                <li><a href="#">Head Administrator Guide</a></li>
+                <li><a href="#">Internal Affairs Training</a></li>
+            </ul>
+        </details>
+
+        <!-- SENIOR HIGH RANK -->
+        <details class="dropdown" id="senior-training">
+            <summary>Senior High Rank</summary>
+            <ul>
+                <li><a href="#">Management Training</a></li>
+                <li><a href="#">Senior Management Guide</a></li>
+            </ul>
+        </details>
+
+        <!-- EXECUTIVE -->
+        <details class="dropdown" id="exec-training">
+            <summary>Executive Board</summary>
+            <ul>
+                <li><a href="#">Executive Operations Guide</a></li>
+                <li><a href="#">Policy Oversight Training</a></li>
+            </ul>
+        </details>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="staff-content">
+
+        <section class="section">
+            <h2>1. Staff Authority & Purpose</h2>
+            <p>
+                Staff members are entrusted with enforcing server rules, ensuring fair roleplay,
+                and maintaining a professional environment across all California State Roleplay platforms.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>2. Staff Roles & Permissions</h2>
+            <ul>
+                <li><strong>Director / Executive:</strong> Final authority over all staff and server operations.</li>
+                <li><strong>Executive Board:</strong> Oversees policy, leadership, and long-term direction.</li>
+                <li><strong>Senior High Rank:</strong> Handles investigations, discipline, and administration oversight.</li>
+                <li><strong>High Rank:</strong> Performs moderation, enforcement, and staff supervision.</li>
+                <li><strong>Low Rank:</strong> Entry-level staff under supervision and training.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>3. Staff Code of Conduct</h2>
+            <ul>
+                <li>Staff must remain professional at all times.</li>
+                <li>Abuse of power, bias, or favoritism is prohibited.</li>
+                <li>All actions must align with written policy.</li>
+                <li>The Chain of Command must be respected.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>4. Communication & Activity</h2>
+            <ul>
+                <li>Staff must monitor in-game and Discord communications while on duty.</li>
+                <li>Reports and tickets must be handled promptly.</li>
+                <li>Activity expectations are enforced by management.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>5. Training & Documentation</h2>
+            <ul>
+                <li>Required training must be completed before active moderation.</li>
+                <li>Probationary staff must shadow senior staff.</li>
+                <li>All incidents and punishments must be logged.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>6. Discipline & Strikes</h2>
+            <ul>
+                <li>Violations may result in strikes, suspension, or termination.</li>
+                <li>Severe misconduct may result in immediate removal.</li>
+                <li>Disciplinary decisions are reviewed by management.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>7. Professional Expectations</h2>
+            <ul>
+                <li>Lead by example.</li>
+                <li>Remain calm in high-pressure situations.</li>
+                <li>Support and mentor lower-ranked staff.</li>
+            </ul>
+        </section>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 California State Roleplay — All Rights Reserved</p>
+</footer>
+
+<!-- ROLE ACCESS SCRIPT -->
+<script>
+const role = localStorage.getItem("role");
+
+if (!role) {
+    window.location.href = "login.html";
+}
+
+function hide(id) {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+}
+
+switch (role) {
+    case "low":
+        hide("high-training");
+        hide("senior-training");
+        hide("exec-training");
+        break;
+
+    case "high":
+        hide("senior-training");
+        hide("exec-training");
+        break;
+
+    case "senior":
+        hide("exec-training");
+        break;
+
+    case "exec":
+        break;
+
+    default:
+        localStorage.clear();
+        window.location.href = "login.html";
+}
+</script>
+
+</body>
+
+<!-- Mirrored from https://codingisasport.github.io/california-state-roleplay-handbook/staff.html by HTTrack Website Copier/3.x [XR&CO], Fri, 25 Dec 2026 23:57:55 GMT -->
+</html>

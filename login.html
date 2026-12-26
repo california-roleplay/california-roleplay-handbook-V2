@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://codingisasport.github.io/california-state-roleplay-handbook/login.html by HTTrack Website Copier/3.x [XR&CO], Fri, 25 Dec 2026 23:57:56 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+<meta charset="UTF-8">
+<title>Staff Login — California Roleplay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+  <h1>Staff Login</h1>
+
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+  <p id="error"></p>
+</div>
+
+<script src="accounts.js"></script>
+<script>
+function login() {
+  const u = username.value;
+  const p = password.value;
+
+  if (accounts[u] && accounts[u].password === p) {
+    localStorage.setItem("role", accounts[u].role);
+    localStorage.setItem("user", u);
+    window.location.href = "staff.html";
+  } else {
+    document.getElementById("error").textContent = "Invalid credentials";
+  }
+}
+</script>
+
+</body>
+
+<!-- Mirrored from https://codingisasport.github.io/california-state-roleplay-handbook/login.html by HTTrack Website Copier/3.x [XR&CO], Fri, 25 Dec 2026 23:57:56 GMT -->
+</html>
